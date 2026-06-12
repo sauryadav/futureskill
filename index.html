@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn with Binary Battle — Code. Learn. Conquer.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260611">
+  <link rel="stylesheet" href="landing-page.css?v=20260611">
+</head>
+<body class="landing-page">
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="landing-orb landing-orb-1"></div>
+  <div class="landing-orb landing-orb-2"></div>
+  <div class="landing-orb landing-orb-3"></div>
+
+  <div class="page-content landing-wrap">
+    <header class="landing-nav">
+      <a href="index.html" class="landing-logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.03 3 3 6.58 3 11c0 2.1.9 3.98 2.36 5.36L4 21l5.2-1.2C9.72 20.58 10.84 21 12 21c4.97 0 9-3.58 9-8s-4.03-8-9-8z" fill="#7C3AED"/>
+          </svg>
+        </span>
+        Learn with Binary Battle
+      </a>
+      <nav class="landing-nav-right">
+        <div class="help-center-wrap">
+          <button type="button" class="help-center-btn" id="help-center-btn" aria-expanded="false">
+            <span aria-hidden="true">❓</span> Help Center
+          </button>
+          <div class="help-center-panel" id="help-center-panel">
+            <h3 class="help-center-title">How to get started</h3>
+            <div class="help-block">
+              <h4>🎓 Student</h4>
+              <ol>
+                <li>Click <strong>Join as Student</strong> in the hero section.</li>
+                <li>Choose <strong>Sign Up</strong> or <strong>Login</strong> in the popup.</li>
+                <li>After login, access your Student Dashboard.</li>
+              </ol>
+              <p>Demo: <code>jordan@student.edu</code> / <code>student123</code></p>
+            </div>
+            <div class="help-block">
+              <h4>📖 Teacher</h4>
+              <ol>
+                <li>Click <strong>Join as Teacher</strong> in the hero section.</li>
+                <li>Choose <strong>Sign Up</strong> or <strong>Login</strong> in the popup.</li>
+                <li>After login, access your Teacher Dashboard.</li>
+              </ol>
+              <p>Teacher admin password: <code>SGSU@LMS</code></p>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="landing-hero">
+      <h1 class="hero-heading">Code. Learn. Conquer.</h1>
+      <p class="hero-sub">The futuristic LMS for coders. Level up with courses, labs, and battles — built for the next generation.</p>
+      <div class="hero-btn-group">
+        <button type="button" class="hero-btn hero-btn-student" id="btn-join-student">
+          <span class="hero-btn-icon">🎓</span> Join as Student
+        </button>
+        <button type="button" class="hero-btn hero-btn-teacher" id="btn-join-teacher">
+          <span class="hero-btn-icon">📖</span> Join as Teacher
+        </button>
+      </div>
+    </section>
+
+    <section class="learning-section" id="learning">
+      <div class="learning-section-head">
+        <div>
+          <h2 class="learning-title">Start your learning</h2>
+          <p class="learning-subtitle">Add unlimited learning videos anytime — YouTube links or upload from your device. Preview the assignment before you enroll.</p>
+        </div>
+        <button type="button" class="btn-add-video" id="btn-add-learning-video">
+          <span aria-hidden="true">+</span> Add Video
+        </button>
+      </div>
+
+      <div class="learning-content">
+        <div class="learning-videos-block">
+          <h3 class="learning-videos-label">Your learning videos</h3>
+          <div id="learning-videos-grid" class="learning-videos-grid" aria-live="polite"></div>
+          <p class="learning-videos-empty" id="learning-videos-empty" hidden>No videos yet. Click <strong>Add Video</strong> to upload your first one.</p>
+        </div>
+
+        <article class="preview-card preview-card--assignment">
+          <div class="assignment-preview-header">
+            <h3 class="assignment-preview-title">Assignment Preview</h3>
+            <span class="pill pill-green pill-pts">20 pts</span>
+          </div>
+          <p class="preview-desc">Complete this mini project after watching the video.</p>
+          <ul class="assignment-tasks">
+            <li>Build a basic calculator app</li>
+            <li>Use variables and user input</li>
+            <li>Submit your code via the portal</li>
+          </ul>
+          <div class="preview-meta preview-meta-bottom">
+            <span class="pill pill-teal">Due in 2 days</span>
+            <span class="pill pill-purple">Hands-on</span>
+            <span class="pill pill-orange">New</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  <!-- Add Learning Video Modal -->
+  <div class="auth-modal-overlay" id="add-video-modal" role="dialog" aria-modal="true" aria-labelledby="add-video-modal-title">
+    <div class="auth-modal add-video-modal">
+      <div class="auth-modal-header">
+        <div class="auth-modal-role">
+          <div class="auth-role-icon">🎬</div>
+          <div>
+            <h2 class="auth-modal-title" id="add-video-modal-title">Add Learning Video</h2>
+            <p class="auth-modal-sub">YouTube link or file from your computer — add as many as you want</p>
+          </div>
+        </div>
+        <button type="button" class="auth-modal-close" data-close-video-modal aria-label="Close">×</button>
+      </div>
+      <form id="add-video-form">
+        <div class="lp-form-group">
+          <label for="video-title">Title (optional)</label>
+          <input class="lp-input" type="text" id="video-title" placeholder="e.g. Intro to Python">
+        </div>
+        <div class="auth-modal-tabs add-video-tabs">
+          <button type="button" class="auth-modal-tab active" data-video-tab="youtube">YouTube Link</button>
+          <button type="button" class="auth-modal-tab" data-video-tab="upload">Upload File</button>
+        </div>
+        <div class="add-video-panel active" data-video-panel="youtube">
+          <div class="lp-form-group">
+            <label for="video-youtube-url">YouTube URL</label>
+            <input class="lp-input" type="url" id="video-youtube-url" placeholder="https://youtu.be/... or https://youtube.com/watch?v=...">
+          </div>
+        </div>
+        <div class="add-video-panel" data-video-panel="upload">
+          <div class="lp-form-group">
+            <label for="video-file">Video file</label>
+            <input class="lp-input lp-file-input" type="file" id="video-file" accept="video/*">
+            <p class="add-video-hint">MP4, WebM, MOV — stored in your browser (keep files under ~15 MB each)</p>
+          </div>
+        </div>
+        <div class="lp-form-group">
+          <label for="video-admin-password">Admin Password</label>
+          <input class="lp-input" type="password" id="video-admin-password" required placeholder="Enter admin password" autocomplete="off">
+        </div>
+        <button type="submit" class="lp-submit">Save Video</button>
+      </form>
+    </div>
+  </div>
+  </div>
+
+  <!-- Student Auth Modal -->
+  <div class="auth-modal-overlay" id="student-modal" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="auth-modal" data-role="student">
+      <div class="auth-modal-header">
+        <div class="auth-modal-role">
+          <div class="auth-role-icon">🎓</div>
+          <div>
+            <h2 class="auth-modal-title" id="student-modal-title">Student Portal</h2>
+            <p class="auth-modal-sub">Sign up or login to start learning</p>
+          </div>
+        </div>
+        <button type="button" class="auth-modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="auth-modal-tabs">
+        <button type="button" class="auth-modal-tab active" data-tab="signup">Sign Up</button>
+        <button type="button" class="auth-modal-tab" data-tab="login">Login</button>
+      </div>
+
+      <div class="auth-modal-panel active" data-panel="signup">
+        <form id="student-signup-form">
+          <div class="lp-form-group"><label>Full Name</label><input class="lp-input" type="text" id="ss-name" required placeholder="Your name"></div>
+          <div class="lp-form-group"><label>Email</label><input class="lp-input" type="email" id="ss-email" required placeholder="you@email.com"></div>
+          <div class="lp-form-group"><label>Password</label><input class="lp-input" type="password" id="ss-password" minlength="6" required placeholder="••••••••"></div>
+          <div class="lp-form-group"><label>Branch</label>
+            <select class="lp-input" id="ss-course" required>
+              <option value="">Select branch</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Electronics</option>
+              <option>Mechanical</option>
+            </select>
+          </div>
+          <div class="lp-form-group"><label>Year</label>
+            <select class="lp-input" id="ss-year" required>
+              <option value="">Select year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+          <div class="otp-verify-section">
+            <div class="otp-section-title">Email OTP Verification</div>
+            <p class="otp-hint">Fill the form above, then click Sign Up to receive a code on your email.</p>
+            <div id="ss-otp-step" class="otp-code-step" hidden>
+              <div class="lp-form-group"><label for="ss-otp">Verification Code</label><input class="lp-input otp-input" type="text" id="ss-otp" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code"></div>
+              <button type="button" class="otp-resend-btn" id="ss-resend-otp">Resend code</button>
+            </div>
+          </div>
+          <button type="submit" class="lp-submit" id="ss-submit-btn">Sign Up</button>
+        </form>
+      </div>
+
+      <div class="auth-modal-panel" data-panel="login">
+        <form id="student-login-form">
+          <div class="lp-form-group"><label>Email</label><input class="lp-input" type="email" id="sl-email" required placeholder="jordan@student.edu"></div>
+          <div class="lp-form-group"><label>Password</label><input class="lp-input" type="password" id="sl-password" required placeholder="••••••••"></div>
+          <div class="lp-form-row">
+            <label class="lp-checkbox"><input type="checkbox" id="sl-remember"> Remember me</label>
+          </div>
+          <button type="submit" class="lp-submit">Login</button>
+          <p class="lp-demo">Demo: <code>jordan@student.edu</code> / <code>student123</code></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Auth Modal -->
+  <div class="auth-modal-overlay" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+    <div class="auth-modal" data-role="teacher">
+      <div class="auth-modal-header">
+        <div class="auth-modal-role">
+          <div class="auth-role-icon">📖</div>
+          <div>
+            <h2 class="auth-modal-title" id="teacher-modal-title">Teacher Portal</h2>
+            <p class="auth-modal-sub">Sign up or login to manage courses</p>
+          </div>
+        </div>
+        <button type="button" class="auth-modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="auth-modal-tabs">
+        <button type="button" class="auth-modal-tab active" data-tab="signup">Sign Up</button>
+        <button type="button" class="auth-modal-tab" data-tab="login">Login</button>
+      </div>
+
+      <div class="auth-modal-panel active" data-panel="signup">
+        <form id="teacher-signup-form">
+          <div class="lp-form-group"><label>Full Name</label><input class="lp-input" type="text" id="ts-name" required placeholder="Your name"></div>
+          <div class="lp-form-group"><label>Email</label><input class="lp-input" type="email" id="ts-email" required placeholder="you@college.edu"></div>
+          <div class="lp-form-group"><label>Admin Password</label><input class="lp-input" type="password" id="ts-admin-password" required placeholder="Enter admin password" autocomplete="off"></div>
+          <div class="otp-verify-section">
+            <div class="otp-section-title">Email OTP Verification</div>
+            <p class="otp-hint">Fill the form above, then click Sign Up to receive a code on your email.</p>
+            <div id="ts-otp-step" class="otp-code-step" hidden>
+              <div class="lp-form-group"><label for="ts-otp">Verification Code</label><input class="lp-input otp-input" type="text" id="ts-otp" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code"></div>
+              <button type="button" class="otp-resend-btn" id="ts-resend-otp">Resend code</button>
+            </div>
+          </div>
+          <button type="submit" class="lp-submit" id="ts-submit-btn">Sign Up</button>
+        </form>
+      </div>
+
+      <div class="auth-modal-panel" data-panel="login">
+        <form id="teacher-login-form">
+          <div class="lp-form-group"><label>Email</label><input class="lp-input" type="email" id="tl-email" required placeholder="you@college.edu"></div>
+          <div class="lp-form-group"><label>Admin Password</label><input class="lp-input" type="password" id="tl-admin-password" required placeholder="Enter admin password" autocomplete="off"></div>
+          <div class="lp-form-row">
+            <label class="lp-checkbox"><input type="checkbox" id="tl-remember"> Remember me</label>
+          </div>
+          <button type="submit" class="lp-submit">Login</button>
+          <p class="lp-demo">Use your registered email with the teacher admin password.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Delete Video Modal -->
+  <div id="admin-delete-video-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;">
+    <div style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(239,68,68,0.5);border-radius:18px;padding:2rem;max-width:420px;width:90%;box-shadow:0 30px 70px rgba(0,0,0,0.9);">
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+        <span style="font-size:1.6rem;">🔐</span>
+        <h3 style="margin:0;color:#f87171;font-size:1.1rem;font-family:'Inter',sans-serif;">Admin Verification Required</h3>
+      </div>
+      <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:1.25rem;font-family:'Inter',sans-serif;">Yeh video delete karne ke liye admin password daalna zaruri hai. Sirf admin hi is action ko perform kar sakta hai.</p>
+      <div style="margin-bottom:1rem;">
+        <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:0.4rem;font-family:'Inter',sans-serif;">Admin Password</label>
+        <input type="password" id="adv-del-password" placeholder="Enter admin password"
+          style="width:100%;padding:0.75rem 1rem;background:#0f172a;border:1.5px solid rgba(239,68,68,0.4);border-radius:10px;color:#fff;font-size:0.9rem;outline:none;box-sizing:border-box;font-family:'Inter',sans-serif;"
+          autocomplete="off">
+      </div>
+      <p id="adv-del-error" style="color:#f87171;font-size:0.82rem;margin-bottom:0.75rem;display:none;">❌ Galat admin password! Access denied.</p>
+      <div style="display:flex;gap:0.75rem;">
+        <button id="adv-del-confirm" style="flex:1;padding:0.75rem;background:#ef4444;border:none;border-radius:10px;color:#fff;font-weight:700;cursor:pointer;font-size:0.9rem;font-family:'Inter',sans-serif;transition:background 0.2s;">🗑 Delete Video</button>
+        <button id="adv-del-cancel" style="flex:1;padding:0.75rem;background:#334155;border:none;border-radius:10px;color:#94a3b8;font-weight:700;cursor:pointer;font-size:0.9rem;font-family:'Inter',sans-serif;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="api-client.js?v=20260611"></script>
+  <script src="app.js?v=20260611"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="emailjs-otp.js?v=20260611"></script>
+  <script src="auth-otp.js?v=20260611"></script>
+  <script src="landing.js?v=20260611"></script>
+</body>
+</html>
